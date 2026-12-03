@@ -451,9 +451,18 @@ export function detectRegionsFromTour(tour: Partial<TourPackage>): PredefinedReg
     }
   }
 
-  // If regions were found in the tour title, that is our authoritative list!
+  // Titles in the documents sometimes leave places out, so day headings complete the list.
+  // Istanbul and İzmir are skipped there because headings mostly name them as transit points.
   if (detectedMap.size > 0) {
-    return Array.from(detectedMap.values());
+    for (const day of Array.isArray(tour.itinerary) ? tour.itinerary : []) {
+      const heading = normalizeRegionText(`${day.title || ''} ${day.titleTr || ''}`);
+      for (const region of PREDEFINED_TURKEY_REGIONS) {
+        if (region.id !== 'istanbul' && region.id !== 'izmir' && regionMatchesTitle(region, heading)) {
+          detectedMap.set(region.id, region);
+        }
+      }
+    }
+    return PREDEFINED_TURKEY_REGIONS.filter((r) => detectedMap.has(r.id));
   }
 
   // PRIORITY 2: Day-by-Day Itinerary Sightseeing

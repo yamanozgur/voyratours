@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { dateFromToday } from '../utils/dates';
 import { useFormSender, FormError } from '../utils/useFormSender';
 import {
   X,
@@ -44,7 +45,7 @@ export const TailorMadePlanner: React.FC<TailorMadePlannerProps> = ({
     'historical-archaeology',
   ]);
   const [guestCount, setGuestCount] = useState<number>(2);
-  const [approxDate, setApproxDate] = useState<string>('2026-06-15');
+  const [approxDate, setApproxDate] = useState<string>(() => dateFromToday(30));
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
@@ -397,6 +398,7 @@ Please reach out with a personalized proposal.`
                       <input
                         type="date"
                         value={approxDate}
+                        min={dateFromToday(1)}
                         onChange={(e) => setApproxDate(e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#12bbba]"
                         required

@@ -3,6 +3,7 @@ import { useFormSender, FormError } from '../utils/useFormSender';
 import { Link } from 'react-router-dom';
 import { Language } from '../types';
 import { SEOHead } from '../components/SEOHead';
+import { DESTINATIONS_DATA } from '../data/toursData';
 import {
   Sparkles,
   MapPin,
@@ -38,7 +39,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
   const [duration, setDuration] = useState<string>('5-7');
   const [hotelTier, setHotelTier] = useState<string>('boutique-cave');
   const [travelers, setTravelers] = useState<number>(2);
-  const [travelMonth, setTravelMonth] = useState<string>('May 2026');
+  const [travelMonth, setTravelMonth] = useState<string>('');
   const [specialInterests, setSpecialInterests] = useState<string[]>([
     'ballooning',
     'history',
@@ -68,21 +69,64 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
     }
   };
 
+  const destinationOptions = [...DESTINATIONS_DATA]
+    .sort((a, b) => b.toursCount - a.toursCount)
+    .map((d) => ({ id: d.id, label: isTr ? d.nameTr : d.name }));
+
+  const hotelOptions = [
+  {
+    id: 'boutique-cave',
+    title: isTr ? 'Butik Mağara & Tarihi Konak' : 'Boutique Cave & Heritage',
+    desc: isTr ? 'Karakteristik, otantik ve şık taş odalar' : 'Charming, authentic stone & cave suites',
+  },
+  {
+    id: 'luxury-5star',
+    title: isTr ? '5 Yıldızlı Uluslararası Lüks' : '5-Star Ultra Luxury',
+    desc: isTr ? 'Kusursuz servis, spa ve premium olanaklar' : 'Premier luxury resorts and renowned hotels',
+  },
+  {
+    id: 'mix',
+    title: isTr ? 'Dengeli & Özel Seçim' : 'Curated Mix',
+    desc: isTr ? 'Her şehirde en iyi yerel deneyim' : 'Best boutique highlights per region',
+  },
+  ];
+
+  const interestOptions = [
+  { id: 'ballooning', label: isTr ? 'Sıcak Hava Balonu Uçuşu' : 'Hot Air Balloon Flight' },
+  { id: 'history', label: isTr ? 'Arkeoloji & Tarihçi Rehber' : 'Historian Guided Sightseeing' },
+  { id: 'yacht', label: isTr ? 'Özel Boğaz / Akdeniz Yat Turu' : 'Private Yacht Cruise' },
+  { id: 'culinary', label: isTr ? 'Şarap Tadımı & Yerel Lezzetler' : 'Wine Tasting & Fine Dining' },
+  { id: 'photography', label: isTr ? 'Gün Batımı & Fotoğraf Rotaları' : 'Sunset & Photography Spots' },
+  { id: 'hammam', label: isTr ? 'Geleneksel Tarihi Türk Hamamı' : 'Historic Turkish Bath & Spa' },
+  ];
+
+  // What the agency reads in the e-mail or WhatsApp message: names, not internal ids.
+  const summary = () => ({
+    destinations: destinationOptions.filter((d) => selectedDestinations.includes(d.id)).map((d) => d.label).join(', '),
+    duration: `${duration} ${isTr ? 'gün' : 'days'}`,
+    travelers,
+    hotel: hotelOptions.find((h) => h.id === hotelTier)?.title || hotelTier,
+    interests: interestOptions.filter((o) => specialInterests.includes(o.id)).map((o) => o.label).join(', ') || '-',
+    dates: travelMonth || '-',
+    notes: specialNotes || '-',
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const ok = await form.send('Tailor-made trip request', {
-      name: contactName, email: contactEmail, phone: contactPhone,
-      destinations: selectedDestinations.join(', '), duration, hotel: hotelTier, travelers,
-      dates: travelMonth, interests: specialInterests.join(', '), notes: specialNotes,
+      name: contactName, email: contactEmail, phone: contactPhone, ...summary(), language: isTr ? 'Türkçe' : 'English',
     });
     if (ok) setIsSubmitted(true);
   };
 
   const openWhatsAppInquiry = () => {
-    const text = isTr
-      ? `Merhaba Voyra Tours! Kişiye özel seyahat planı oluşturmak istiyorum.%0A%0Aİsim: ${contactName}%0ABölgeler: ${selectedDestinations.join(', ')}%0ASüre: ${duration} gün%0AÖzel Notlar: ${specialNotes}`
-      : `Hello Voyra Tours! I would like to design a tailor-made private Turkey itinerary.%0A%0AName: ${contactName}%0ARegions: ${selectedDestinations.join(', ')}%0ADuration: ${duration} days%0ANotes: ${specialNotes}`;
-    window.open(`https://wa.me/905335348806?text=${text}`, '_blank');
+    const v = summary();
+    const labels = isTr
+      ? ['Merhaba Voyra Tours! Kişiye özel seyahat planı oluşturmak istiyorum.', 'İsim', 'Bölgeler', 'Süre', 'Kişi sayısı', 'Konaklama', 'İlgi alanları', 'Tarih', 'Notlar']
+      : ['Hello Voyra Tours! I would like to design a tailor-made private Turkey itinerary.', 'Name', 'Regions', 'Duration', 'Travelers', 'Hotel style', 'Interests', 'Dates', 'Notes'];
+    const values = [contactName || '-', v.destinations, v.duration, v.travelers, v.hotel, v.interests, v.dates, v.notes];
+    const text = [labels[0], '', ...values.map((value, n) => `${labels[n + 1]}: ${value}`)].join('\n');
+    window.open(`https://wa.me/905335348806?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
   return (
@@ -218,14 +262,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                       <span>{isTr ? 'Gezmek İstediğiniz Bölgeler' : 'Destinations You Wish to Explore'}</span>
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {[
-                        { id: 'cappadocia', label: isTr ? 'Kapadokya' : 'Cappadocia' },
-                        { id: 'istanbul', label: isTr ? 'İstanbul' : 'Istanbul' },
-                        { id: 'ephesus', label: isTr ? 'Efes & Şirince' : 'Ephesus & Sirince' },
-                        { id: 'pamukkale', label: isTr ? 'Pamukkale Travertenleri' : 'Pamukkale Terraces' },
-                        { id: 'antalya', label: isTr ? 'Antalya & Kaş' : 'Antalya & Kas' },
-                        { id: 'gallipoli', label: isTr ? 'Çanakkale & Truva' : 'Gallipoli & Troy' },
-                      ].map((dest) => (
+                      {destinationOptions.map((dest) => (
                         <button
                           key={dest.id}
                           type="button"
@@ -315,23 +352,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                       <span>{isTr ? 'Konaklama Tercihiniz' : 'Hotel Style Preference'}</span>
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {[
-                        {
-                          id: 'boutique-cave',
-                          title: isTr ? 'Butik Mağara & Tarihi Konak' : 'Boutique Cave & Heritage',
-                          desc: isTr ? 'Karakteristik, otantik ve şık taş odalar' : 'Charming, authentic stone & cave suites',
-                        },
-                        {
-                          id: 'luxury-5star',
-                          title: isTr ? '5 Yıldızlı Uluslararası Lüks' : '5-Star Ultra Luxury',
-                          desc: isTr ? 'Kusursuz servis, spa ve premium olanaklar' : 'Premier luxury resorts and renowned hotels',
-                        },
-                        {
-                          id: 'mix',
-                          title: isTr ? 'Dengeli & Özel Seçim' : 'Curated Mix',
-                          desc: isTr ? 'Her şehirde en iyi yerel deneyim' : 'Best boutique highlights per region',
-                        },
-                      ].map((tier) => (
+                      {hotelOptions.map((tier) => (
                         <button
                           key={tier.id}
                           type="button"
@@ -366,14 +387,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                       <span>{isTr ? 'Özel İlgi Alanları & Deneyimler' : 'Special Experiences & Interests'}</span>
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {[
-                        { id: 'ballooning', label: isTr ? 'Balon Uçuşu (Garantili)' : 'Hot Air Balloon Flight' },
-                        { id: 'history', label: isTr ? 'Arkeoloji & Tarihçi Rehber' : 'Historian Guided Sightseeing' },
-                        { id: 'yacht', label: isTr ? 'Özel Boğaz / Akdeniz Yat Turu' : 'Private Yacht Cruise' },
-                        { id: 'culinary', label: isTr ? 'Şarap Tadımı & Yerel Lezzetler' : 'Wine Tasting & Fine Dining' },
-                        { id: 'photography', label: isTr ? 'Gün Batımı & Fotoğraf Rotaları' : 'Sunset & Photography Spots' },
-                        { id: 'hammam', label: isTr ? 'Geleneksel Tarihi Türk Hamamı' : 'Historic Turkish Bath & Spa' },
-                      ].map((item) => (
+                      {interestOptions.map((item) => (
                         <button
                           key={item.id}
                           type="button"
@@ -426,7 +440,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="e.g. Alexander Mitchell"
+                        placeholder={isTr ? 'örn. Ayşe Yılmaz' : 'e.g. Alexander Mitchell'}
                         className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-[#009999] focus:outline-none"
                       />
                     </div>
@@ -468,7 +482,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                         type="text"
                         value={travelMonth}
                         onChange={(e) => setTravelMonth(e.target.value)}
-                        placeholder="e.g. May 2026 or October 12-20"
+                        placeholder={isTr ? 'örn. Mayıs ayı veya 12-20 Ekim' : 'e.g. next May or October 12-20'}
                         className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-900 focus:ring-2 focus:ring-[#009999] focus:outline-none"
                       />
                     </div>

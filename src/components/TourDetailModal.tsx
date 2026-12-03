@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { dateFromToday } from '../utils/dates';
 import { useFormSender, FormError } from '../utils/useFormSender';
 import {
   X,
@@ -58,7 +59,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
   // Booking Calculator state
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(0);
-  const [travelDate, setTravelDate] = useState<string>('2026-05-15');
+  const [travelDate, setTravelDate] = useState<string>(() => dateFromToday(30));
   const [tourTier, setTourTier] = useState<'group' | 'private'>('group');
   const [addBalloon, setAddBalloon] = useState<boolean>(false);
   const [travelerName, setTravelerName] = useState<string>('');
@@ -469,6 +470,7 @@ Could you please confirm availability and provide details?`
                       <input
                         type="date"
                         value={travelDate}
+                        min={dateFromToday(1)}
                         onChange={(e) => setTravelDate(e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium text-stone-800"
                         required
