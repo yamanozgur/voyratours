@@ -2,6 +2,7 @@ import { TourPackage, DestinationInfo } from '../types';
 import { sanitizeTourDestinations, syncDestinationsWithAllTours, normalizeImageUrl, DEFAULT_DESTINATION_IMAGE } from '../utils/destinationDetector';
 import { condenseTourOverview } from '../utils/docxTourParser';
 import seedTours from './seedTours.json';
+import { isServerMode, loadRemoteData, remoteSave } from '../utils/remoteStore';
 
 const STORAGE_KEY = 'voyra_admin_tours_v2';
 
@@ -142,6 +143,11 @@ export function updateToursData(newList: TourPackage[]) {
     overviewTr: condenseTourOverview(t.overviewTr),
   }));
   TOURS_DATA = sanitized;
+  if (isServerMode()) {
+    notify('voyra_tours_updated');
+    remoteSave('tours', sanitized, (stored) => { TOURS_DATA = stored; notify('voyra_tours_updated'); });
+    return;
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
     if (typeof window !== 'undefined') {
@@ -154,6 +160,11 @@ export function updateToursData(newList: TourPackage[]) {
 
 export function resetToursToDefault(): TourPackage[] {
   TOURS_DATA = [...INITIAL_TOURS_DATA];
+  if (isServerMode()) {
+    notify('voyra_tours_updated');
+    remoteSave('tours', null, () => {});
+    return TOURS_DATA;
+  }
   try {
     localStorage.removeItem(STORAGE_KEY);
     if (typeof window !== 'undefined') {
@@ -196,6 +207,11 @@ export let DESTINATIONS_DATA: DestinationInfo[] = (() => {
 
 export function updateDestinationsData(newList: DestinationInfo[]) {
   DESTINATIONS_DATA = newList;
+  if (isServerMode()) {
+    notify('voyra_destinations_updated');
+    remoteSave('destinations', newList, (stored) => { DESTINATIONS_DATA = stored; notify('voyra_destinations_updated'); });
+    return;
+  }
   try {
     localStorage.setItem(DESTINATIONS_STORAGE_KEY, JSON.stringify(newList));
     if (typeof window !== 'undefined') {
@@ -208,6 +224,12 @@ export function updateDestinationsData(newList: DestinationInfo[]) {
 
 export function resetDestinationsToDefault(): DestinationInfo[] {
   DESTINATIONS_DATA = [...INITIAL_DESTINATIONS_DATA];
+  if (isServerMode()) {
+    DESTINATIONS_DATA = syncDestinationsWithAllTours(TOURS_DATA, []).updatedDestinations;
+    notify('voyra_destinations_updated');
+    remoteSave('destinations', null, () => {});
+    return DESTINATIONS_DATA;
+  }
   try {
     localStorage.removeItem(DESTINATIONS_STORAGE_KEY);
     if (typeof window !== 'undefined') {
@@ -245,9 +267,26 @@ export let HERO_SLIDES: string[] = (() => {
 
 export function updateHeroSlides(newSlides: string[]) {
   HERO_SLIDES = newSlides;
+  if (isServerMode()) {
+    remoteSave('hero', newSlides, (stored) => { HERO_SLIDES = stored; notify('voyra_hero_updated'); });
+    return;
+  }
   try {
     localStorage.setItem(HERO_STORAGE_KEY, JSON.stringify(newSlides));
   } catch (e) {
     console.error(e);
   }
+}
+
+function notify(event: string) {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(event));
+}
+
+/** On PHP hosting the lists saved on the server replace the built-in / browser ones. Call before rendering. */
+export async function initRemoteData() {
+  const remote = await loadRemoteData();
+  if (!remote) return;
+  TOURS_DATA = (remote.tours as TourPackage[] | null) ?? INITIAL_TOURS_DATA;
+  DESTINATIONS_DATA = syncDestinationsWithAllTours(TOURS_DATA, (remote.destinations as DestinationInfo[] | null) ?? []).updatedDestinations;
+  HERO_SLIDES = (remote.hero as string[] | null) ?? INITIAL_HERO_SLIDES;
 }

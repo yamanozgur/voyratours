@@ -249,6 +249,28 @@ export const PREDEFINED_TURKEY_REGIONS: PredefinedRegionMeta[] = [
     popularHighlightsTr: ['Anıtkabir Atatürk Mozolesi', 'Anadolu Medeniyetleri Müzesi', 'Ankara Kalesi', 'Hacı Bayram Veli Camii'],
     aliases: ['ankara', 'anitkabir', 'anıtkabir'],
   },
+  {
+    id: 'pergamon',
+    name: 'Pergamon',
+    nameTr: 'Bergama',
+    tagline: 'Hilltop Acropolis, Steep Ancient Theatre & the Asclepion',
+    taglineTr: 'Tepedeki Akropol, Dik Antik Tiyatro ve Asklepion',
+    image: './images/destinations/pergamon.svg',
+    popularHighlights: ['Pergamon Acropolis', 'Hillside Ancient Theatre', 'Temple of Trajan', 'Asclepion Healing Centre'],
+    popularHighlightsTr: ['Bergama Akropolü', 'Yamaçtaki Antik Tiyatro', 'Trajan Tapınağı', 'Asklepion Şifa Merkezi'],
+    aliases: ['pergamon', 'pergamum', 'bergama', 'asklepion', 'asclepion'],
+  },
+  {
+    id: 'priene',
+    name: 'Priene, Miletus & Didyma',
+    nameTr: 'Priene, Milet & Didim',
+    tagline: 'Three Ancient Aegean Sites: Priene, Miletus & the Temple of Apollo',
+    taglineTr: 'Ege’nin Üç Antik Durağı: Priene, Milet ve Apollon Tapınağı',
+    image: './images/destinations/priene.svg',
+    popularHighlights: ['Temple of Athena in Priene', 'Great Theatre of Miletus', 'Temple of Apollo in Didyma', 'Baths of Faustina'],
+    popularHighlightsTr: ['Priene Athena Tapınağı', 'Milet Büyük Tiyatrosu', 'Didim Apollon Tapınağı', 'Faustina Hamamları'],
+    aliases: ['priene', 'pirene', 'miletus', 'milet', 'didyma', 'didim', 'pmd'],
+  },
 ];
 
 /**

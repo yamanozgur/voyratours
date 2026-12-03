@@ -1,4 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { isServerMode, remoteLogin, remoteLogout, remoteLoggedIn } from '../utils/remoteStore';
+import { readImageFile } from '../utils/readImageFile';
 import mammoth from 'mammoth';
 import {
   TOURS_DATA,
@@ -52,7 +54,7 @@ interface AdminPageProps {
 export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSelectTour }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [passwordInput, setPasswordInput] = useState<string>('');
-  const [authError, setAuthError] = useState<boolean>(false);
+  const [authError, setAuthError] = useState<string>('');
 
   const [activeTab, setActiveTab] = useState<'tours' | 'destinations' | 'hero'>('tours');
   const [heroSlides, setHeroSlides] = useState<string[]>(HERO_SLIDES);
@@ -93,18 +95,48 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
     setTimeout(() => setToastMessage(null), 4000);
   };
 
+  // On PHP hosting the session survives page reloads, and saved lists are refreshed after each save.
+  useEffect(() => {
+    if (!isServerMode()) return;
+    remoteLoggedIn().then((ok) => ok && setIsAuthenticated(true)).catch(console.error);
+    const refresh = () => {
+      setTours([...TOURS_DATA]);
+      setDestinations([...DESTINATIONS_DATA]);
+      setHeroSlides([...HERO_SLIDES]);
+    };
+    const events = ['voyra_tours_updated', 'voyra_destinations_updated', 'voyra_hero_updated'];
+    events.forEach((n) => window.addEventListener(n, refresh));
+    return () => events.forEach((n) => window.removeEventListener(n, refresh));
+  }, []);
+
+  const handleLogout = async () => {
+    await remoteLogout().catch(console.error);
+    setIsAuthenticated(false);
+    setPasswordInput('');
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Only the SHA-256 hash is stored (not the plain password). To change the password:
+    if (isServerMode()) {
+      try {
+        await remoteLogin(passwordInput);
+        setIsAuthenticated(true);
+        setAuthError('');
+      } catch (err: any) {
+        setAuthError(err.message);
+      }
+      return;
+    }
+    // Static hosting (no server): only the SHA-256 hash is stored. To change this password:
     //   node -e "console.log(require('crypto').createHash('sha256').update('NEW_PASSWORD').digest('hex'))"
     const ADMIN_HASH = 'efa5c37abd6499457a77cdf431864d8063b22cc40b3afe49ceb373ca11bbd601';
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passwordInput));
     const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
     if (hex === ADMIN_HASH) {
       setIsAuthenticated(true);
-      setAuthError(false);
+      setAuthError('');
     } else {
-      setAuthError(true);
+      setAuthError('Şifre yanlış.');
     }
   };
 
@@ -202,22 +234,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
     const file = e.target.files?.[0];
     if (!file || !editingTour) return;
 
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      if (result) {
+    readImageFile(file)
+      .then((result) => {
         if (targetField === 'heroImage') {
-          setEditingTour({ ...editingTour, heroImage: result });
-        } else if (targetField === 'gallery_add') {
-          setEditingTour({
-            ...editingTour,
-            galleryImages: [...editingTour.galleryImages, result],
-          });
+          setEditingTour((t) => t && { ...t, heroImage: result });
+        } else {
+          setEditingTour((t) => t && { ...t, galleryImages: [...t.galleryImages, result] });
         }
-        showToast('Görsel başarıyla yüklendi!');
-      }
-    };
-    reader.readAsDataURL(file);
+        showToast('Görsel eklendi. Kalıcı olması için Kaydet\'e basın.');
+      })
+      .catch(() => alert('Görsel okunamadı.'));
+    e.target.value = '';
   };
 
   const handleAddHeroSlide = () => {
@@ -243,17 +270,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
   const handleHeroFileUploadAdmin = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      if (result) {
+    readImageFile(file)
+      .then((result) => {
         const updated = [...heroSlides, result];
         setHeroSlides(updated);
         updateHeroSlides(updated);
-        showToast('Hero görseli bilgisayardan yüklendi ve eklendi!');
-      }
-    };
-    reader.readAsDataURL(file);
+        showToast('Hero görseli eklendi!');
+      })
+      .catch(() => alert('Görsel okunamadı.'));
+    e.target.value = '';
   };
 
   const handleWordUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -274,28 +299,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
       showToast('Word içeriği tura dönüştürülüyor...');
       let newTour: TourPackage | null = null;
 
-      // 1. Try backend server API first
-      try {
-        const res = await fetch('/api/parse-tour-word', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text, fileName: file.name }),
-        });
-        const contentType = res.headers.get("content-type");
-        if (res.ok && contentType && contentType.includes("application/json")) {
-          const data = await res.json();
-          if (data.success && data.tour) {
-            newTour = data.tour;
-          }
-        }
-      } catch (err) {
-        console.log('Server API not reachable, using smart client-side parser for static hosting...');
-      }
-
-      // 2. Fallback smart client-side parser (tailored directly for Voyra Tour Document templates)
-      if (!newTour) {
-        newTour = parseVoyraTourDocument(text, file.name);
-      }
+      // Parsed in the browser, so it works the same on static hosting.
+      newTour = parseVoyraTourDocument(text, file.name);
 
       // Always guarantee clean title from file name if title is too long or contains paragraph text
       if (newTour && file.name) {
@@ -339,33 +344,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
         // Sanitize destinations strictly according to day-by-day sightseeing
         newTour = sanitizeTourDestinations(newTour);
 
-        if (tours.some((t) => t.id === newTour!.id)) {
-          newTour!.id = `${newTour!.id}-${Date.now().toString().slice(-4)}`;
-          newTour!.slug = newTour!.id;
+        const existing = tours.find((t) => t.id === newTour!.id);
+        if (existing) {
+          if (confirm(`"${existing.title}" zaten kayıtlı.\n\nTamam: bu turu güncelle (fotoğrafları korunur)\nİptal: ayrı bir kopya olarak ekle`)) {
+            newTour = { ...newTour, heroImage: existing.heroImage, galleryImages: existing.galleryImages, featured: existing.featured };
+          } else {
+            newTour = { ...newTour, id: `${newTour.id}-${Date.now().toString().slice(-4)}` };
+            newTour.slug = newTour.id;
+          }
         }
 
-        const updated = [newTour, ...tours];
-        setTours(updated);
-        updateToursData(updated);
-
-        // Auto-detect regions mentioned in the Word tour and synchronize with destinations
-        const { updatedDestinations, newlyAdded, detectedRegions } = autoSyncDestinationsFromTour(
-          newTour,
-          updated,
-          destinations
-        );
-        setDestinations(updatedDestinations);
-        updateDestinationsData(updatedDestinations);
-
-        const detectedNames = detectedRegions.map((r) => r.nameTr || r.name).join(', ');
-        if (newlyAdded.length > 0) {
-          const addedNames = newlyAdded.map((d) => d.nameTr || d.name).join(', ');
-          showToast(`"${newTour.title}" Word'den eklendi! Tespit edilen yeni destinasyonlar eklendi: ${addedNames}`);
-        } else if (detectedNames) {
-          showToast(`"${newTour.title}" Word'den eklendi! (Bölgeler: ${detectedNames})`);
-        } else {
-          showToast(`"${newTour.title}" başarıyla Word dosyasından eklendi!`);
-        }
+        setEditingTour(newTour);
+        setIsModalOpen(true);
+        showToast('Önizleme hazır: bilgileri kontrol edin, fotoğraf ekleyin ve Kaydet\'e basın.');
       }
     } catch (err: any) {
       console.error(err);
@@ -573,15 +564,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
     const file = e.target.files?.[0];
     if (!file || !editingDestination) return;
 
-    const reader = new FileReader();
-    reader.onload = (uploadEvent) => {
-      const result = uploadEvent.target?.result as string;
-      if (result) {
-        setEditingDestination({ ...editingDestination, image: result });
-        showToast('Görsel başarıyla yüklendi!');
-      }
-    };
-    reader.readAsDataURL(file);
+    readImageFile(file)
+      .then((result) => {
+        setEditingDestination((d) => d && { ...d, image: result });
+        showToast('Görsel eklendi. Kalıcı olması için Kaydet\'e basın.');
+      })
+      .catch(() => alert('Görsel okunamadı.'));
+    e.target.value = '';
   };
 
   const filteredDestinations = destinations.filter((d) => {
@@ -625,12 +614,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
                 type="password"
                 value={passwordInput}
                 onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Şifre girin (Örn: voyra2026)"
+                placeholder="Şifre girin"
                 className="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#009999]"
               />
               {authError && (
                 <p className="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-                  <AlertCircle className="w-3.5 h-3.5" /> Şifre yanlış.
+                  <AlertCircle className="w-3.5 h-3.5" /> {authError}
                 </p>
               )}
             </div>
@@ -664,6 +653,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
       )}
 
       {/* Admin Top Header */}
+      {!isServerMode() && (
+        <div className="bg-amber-100 text-amber-900 text-xs font-semibold text-center px-4 py-2.5">
+          Sunucu bağlantısı yok: yaptığınız değişiklikler yalnızca bu tarayıcıda görünür, ziyaretçilere yansımaz.
+        </div>
+      )}
       <div className="bg-gradient-to-r from-[#004d53] via-[#004247] to-[#00383d] text-white py-10 px-4 sm:px-8 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
@@ -693,6 +687,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Siteye Dön</span>
             </Link>
+
+            {isServerMode() && (
+              <button
+                onClick={handleLogout}
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition border border-white/20 cursor-pointer"
+              >
+                Çıkış Yap
+              </button>
+            )}
 
             {activeTab === 'tours' && (
               <>
@@ -1427,6 +1430,36 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
                       min={0}
                       value={editingTour.priceEUR}
                       onChange={(e) => setEditingTour({ ...editingTour, priceEUR: parseFloat(e.target.value) || 0 })}
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Fiyat ($ USD)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingTour.priceUSD || ''}
+                      onChange={(e) => setEditingTour({ ...editingTour, priceUSD: parseFloat(e.target.value) || undefined })}
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Tek Kişilik Oda (€)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingTour.priceSingleEUR || ''}
+                      onChange={(e) => setEditingTour({ ...editingTour, priceSingleEUR: parseFloat(e.target.value) || undefined })}
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Tek Kişilik Oda ($)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingTour.priceSingleUSD || ''}
+                      onChange={(e) => setEditingTour({ ...editingTour, priceSingleUSD: parseFloat(e.target.value) || undefined })}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900"
                     />
                   </div>

@@ -257,7 +257,7 @@ Could you please confirm availability and provide details?`
                 <h3 className="text-xl font-serif-luxury font-bold text-stone-900 mb-3">
                   {t.overview}
                 </h3>
-                <p className="text-stone-700 leading-relaxed text-sm sm:text-base">
+                <p className="text-stone-700 leading-relaxed text-sm sm:text-base whitespace-pre-line">
                   {overview}
                 </p>
               </div>
@@ -306,8 +306,8 @@ Could you please confirm availability and provide details?`
                           className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="w-8 h-8 rounded-xl bg-slate-900 text-[#12bbba] font-bold text-xs flex items-center justify-center shrink-0">
-                              D{day.day}
+                            <span className="h-8 min-w-[3.75rem] px-2.5 rounded-xl bg-[#007373] text-white font-bold text-xs flex items-center justify-center shrink-0 whitespace-nowrap">
+                              {isTr ? `${day.day}. Gün` : `Day ${day.day}`}
                             </span>
                             <span className="font-semibold text-stone-900 text-sm sm:text-base">
                               {dayTitle}

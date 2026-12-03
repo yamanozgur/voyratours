@@ -35,3 +35,8 @@ lerna-debug.log*
 *.sln
 *.sw?
 cookies.txt
+
+# PHP hosting: password and saved data stay on the server
+public/api/config.php
+public/api/data/
+public/uploads/

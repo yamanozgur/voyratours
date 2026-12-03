@@ -35,7 +35,9 @@ out('placeholder.svg', svg('Voyra Tours', 'PHOTO COMING SOON', 0));
 
 const file = 'src/data/seedTours.json';
 const tours = JSON.parse(fs.readFileSync(file, 'utf8'));
-tours.forEach((t, i) => {
+// --destinations: only (re)draw destination images, leaving tour images and paths untouched.
+const onlyDestinations = process.argv.includes('--destinations');
+if (!onlyDestinations) tours.forEach((t, i) => {
   t.id = t.id.replace(/-\d{4}$/, ''); t.slug = t.id;
   const paths = [1, 2, 3].map((n) => {
     out(`tours/${t.id}-${n}.svg`, svg(t.title, `PHOTO ${n} COMING SOON`, i + n - 1));
@@ -44,7 +46,7 @@ tours.forEach((t, i) => {
   t.heroImage = paths[0];
   t.galleryImages = paths;
 });
-fs.writeFileSync(file, JSON.stringify(tours, null, 2));
+if (!onlyDestinations) fs.writeFileSync(file, JSON.stringify(tours, null, 2));
 
 const src = fs.readFileSync('src/utils/destinationDetector.ts', 'utf8');
 const regions = [...src.matchAll(/id: '([a-z-]+)',\s*name: '([^']+)',/g)];

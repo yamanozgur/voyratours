@@ -148,6 +148,81 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       toursCount: 'Paketler',
     },
     {
+      id: 'konya',
+      nameEn: 'Konya',
+      nameTr: 'Konya',
+      taglineEn: 'Mevlana Rumi & Seljuk Heritage',
+      taglineTr: 'Mevlana ve Selçuklu Mirası',
+      image: './images/destinations/konya.svg',
+      descriptionEn:
+        'The former Seljuk capital on the Anatolian plateau and the city of Rumi. Visit the Mevlana Museum beneath its turquoise-tiled dome and discover the Seljuk architecture that shaped this centre of Sufi tradition.',
+      descriptionTr:
+        'Anadolu bozkırındaki eski Selçuklu başkenti ve Mevlana’nın şehri. Turkuaz çinili kubbesiyle Mevlana Müzesi’ni ziyaret edin, tasavvuf geleneğinin merkezindeki Selçuklu mimarisini keşfedin.',
+      bestTime: isTr ? 'Tüm Yıl' : 'Year-Round',
+      highlights: [],
+      toursCount: 'Paketler',
+    },
+    {
+      id: 'fethiye',
+      nameEn: 'Fethiye',
+      nameTr: 'Fethiye',
+      taglineEn: 'Ölüdeniz Lagoon & the Lycian Coast',
+      taglineTr: 'Ölüdeniz Lagünü ve Likya Kıyıları',
+      image: './images/destinations/fethiye.svg',
+      descriptionEn:
+        'Pine-covered mountains meet turquoise water on the Lycian coast. Fethiye is the gateway to the Ölüdeniz lagoon, rock-cut tombs above the town, the abandoned village of Kayaköy and the cool gorge of Saklıkent.',
+      descriptionTr:
+        'Çam kaplı dağların turkuaz denizle buluştuğu Likya kıyıları. Fethiye; Ölüdeniz lagününün, şehre tepeden bakan kaya mezarlarının, terk edilmiş Kayaköy’ün ve serin Saklıkent Kanyonu’nun kapısıdır.',
+      bestTime: isTr ? 'Nisan - Ekim' : 'April - October',
+      highlights: [],
+      toursCount: 'Paketler',
+    },
+    {
+      id: 'kas',
+      nameEn: 'Kaş',
+      nameTr: 'Kaş',
+      taglineEn: 'Sunken Kekova & Lycian Rock Tombs',
+      taglineTr: 'Batık Kekova ve Likya Kaya Mezarları',
+      image: './images/destinations/kas.svg',
+      descriptionEn:
+        'A relaxed Mediterranean harbour town of whitewashed houses and bougainvillea. From Kaş you can reach the sunken ruins off Kekova, the ancient theatre of Antiphellos and the bright cove of Kaputaş.',
+      descriptionTr:
+        'Beyaz evleri ve begonvilleriyle sakin bir Akdeniz liman kasabası. Kaş’tan Kekova açıklarındaki batık kalıntılara, Antiphellos antik tiyatrosuna ve Kaputaş koyuna ulaşabilirsiniz.',
+      bestTime: isTr ? 'Nisan - Ekim' : 'April - October',
+      highlights: [],
+      toursCount: 'Paketler',
+    },
+    {
+      id: 'pergamon',
+      nameEn: 'Pergamon',
+      nameTr: 'Bergama',
+      taglineEn: 'Hilltop Acropolis & the Asclepion',
+      taglineTr: 'Tepedeki Akropol ve Asklepion',
+      image: './images/destinations/pergamon.svg',
+      descriptionEn:
+        'Once the capital of a powerful Hellenistic kingdom. Climb to the acropolis with its remarkably steep theatre and temple remains, and explore the Asclepion, one of the best-known healing centres of the ancient world.',
+      descriptionTr:
+        'Bir zamanlar güçlü bir Helenistik krallığın başkenti. Sıra dışı dikliğiyle tiyatrosu ve tapınak kalıntılarıyla akropole çıkın, antik dünyanın en tanınmış şifa merkezlerinden Asklepion’u gezin.',
+      bestTime: isTr ? 'Nisan - Kasım' : 'April - November',
+      highlights: [],
+      toursCount: 'Paketler',
+    },
+    {
+      id: 'priene',
+      nameEn: 'Priene, Miletus & Didyma',
+      nameTr: 'Priene, Milet & Didim',
+      taglineEn: 'Three Ancient Sites of the Aegean',
+      taglineTr: 'Ege’nin Üç Antik Durağı',
+      image: './images/destinations/priene.svg',
+      descriptionEn:
+        'Three remarkable sites within easy reach of one another: the grid-planned hillside city of Priene, the great theatre of the port city of Miletus, and the towering columns of the Temple of Apollo at Didyma.',
+      descriptionTr:
+        'Birbirine yakın üç etkileyici antik alan: ızgara planlı yamaç kenti Priene, liman kenti Milet’in büyük tiyatrosu ve Didim’deki Apollon Tapınağı’nın yükselen sütunları.',
+      bestTime: isTr ? 'Nisan - Kasım' : 'April - November',
+      highlights: [],
+      toursCount: 'Paketler',
+    },
+    {
       id: 'multi-region',
       nameEn: 'Grand Turkey Loops',
       nameTr: 'Büyük Türkiye Rotaları',

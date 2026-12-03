@@ -1,5 +1,6 @@
 import { TourPackage, ItineraryDay } from '../types';
 import { sanitizeTourDestinations } from './destinationDetector';
+import { composeTourOverview } from './tourOverview';
 
 /**
  * Parser for the Voyra tour Word template. Sections, in order:
@@ -9,7 +10,7 @@ import { sanitizeTourDestinations } from './destinationDetector';
  *   Per Person (Double Occupancy) €.. / $..      Single Accommodation €.. / $..
  *   Important Information · Selected Accommodation (Hotel Options:)
  *   Optional Experiences in <place> · Included Services · Excluded Services · Travel Recommendations
- * Only content found in the document is published; nothing is invented.
+ * The overview is composed from the itinerary (tourOverview.ts); tour facts come only from the document.
  */
 const DAY = /^day\s*\d+\s*[:\-–]\s*/i;
 const MARKER = /^(✈|🚐|🚌|🚗|⛴|🚢|🛏|🏨)\uFE0F?\s*/u;
@@ -123,9 +124,7 @@ export function parseVoyraTourDocument(rawText: string, fileName?: string): Tour
   const excluded = items(section(lines, /^excluded services/i));
   const recommendations = items(section(lines, /^travel recommendations/i));
 
-  const route = itinerary.map((d) => `Day ${d.day}: ${d.title}`).join(' · ');
-  const overview = `A ${days}-day tour from Istanbul. ${route}.`;
-  const overviewTr = `İstanbul çıkışlı ${days} günlük tur. ${itinerary.map((d) => `${d.day}. gün: ${d.title}`).join(' · ')}.`;
+  const { overview, overviewTr } = composeTourOverview(itinerary, included);
   const highlights = itinerary.map((d) => d.title);
 
   return sanitizeTourDestinations({
@@ -177,11 +176,7 @@ export function condenseTourOverview(text?: string): string {
   }
   const paras = clean.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   if (paras.length > 0) {
-    clean = paras[0];
+    clean = paras.slice(0, 2).map((p) => p.replace(/\n+/g, ' ').replace(/\s{2,}/g, ' ')).join('\n\n');
   }
-  return clean
-    .replace(/^[#*•\-\d\.]+\s*/, '')
-    .replace(/\n+/g, ' ')
-    .replace(/\s{2,}/g, ' ')
-    .trim();
+  return clean.replace(/^[#*•\-\.]+\s*/, '').trim();
 }
