@@ -52,8 +52,8 @@ export const WhyVoyraPage: React.FC<WhyVoyraPageProps> = ({ language }) => {
       icon: <Plane className="w-6 h-6 text-[#009999]" />,
       title: isTr ? 'İç Hat Uçuşları & VIP Araçlar' : 'Domestic Flights & VIP Chauffeurs',
       desc: isTr
-        ? '10-12 saatlik yorucu otobüs yolculuklarını eliyoruz. Türk Hava Yolları / Pegasus uçuşları, 20 kg bagaj ve özel Mercedes VIP araçlarla dinlenerek gezersiniz.'
-        : 'We eliminate 10-hour highway bus exhaustion by including convenient domestic flights with 20kg luggage and executive VIP Mercedes van transfers.',
+        ? '10-12 saatlik yorucu otobüs yolculuklarını eliyoruz. Türk Hava Yolları / Pegasus uçuşları, 15 kg bagaj ve özel Mercedes VIP araçlarla dinlenerek gezersiniz.'
+        : 'We eliminate 10-hour highway bus exhaustion by including convenient domestic flights with 15 kg luggage and executive VIP Mercedes van transfers.',
     },
     {
       icon: <Headphones className="w-6 h-6 text-[#009999]" />,
@@ -79,7 +79,7 @@ export const WhyVoyraPage: React.FC<WhyVoyraPageProps> = ({ language }) => {
     },
     {
       feature: isTr ? 'Şehirler Arası Ulaşım' : 'Intercity Travel',
-      voyra: isTr ? 'İç Hat Uçak Biletleri (Bagaj Dahil)' : 'Domestic Flights (20kg Luggage Included)',
+      voyra: isTr ? 'İç Hat Uçak Biletleri (Bagaj Dahil)' : 'Domestic Flights (15 kg Luggage Included)',
       massMarket: isTr ? '8-12 Saat Karayolu Otobüs Yolculuğu' : '8-12 Hour Highway Night Buses',
     },
     {

@@ -48,8 +48,8 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language }) => {
         ? 'İç hat uçak biletleri ve havalimanı transferleri fiyata dahil mi?'
         : 'Are domestic flights, baggage allowances, and airport transfers included in the package?',
       a: isTr
-        ? 'Evet! Voyra Tours paketlerinde belirtilen tüm iç hat uçuşları (İstanbul - Kapadokya, İzmir, Denizli vb.) 20 kg kayıtlı bagaj ve 8 kg el bagajı hakkıyla dahildir. İndiğinizde rehberiniz veya VIP transfer kaptanımız sizi havalimanı çıkış kapısında isminizin yazılı olduğu pano ile karşılar.'
-        : 'Yes! All domestic flights indicated in our itineraries (e.g., Istanbul to Cappadocia, Izmir, Denizli, Antalya) include 20kg checked luggage plus cabin baggage. Upon touchdown, your private chauffeur awaits you at the arrivals gate holding a personalized name board.',
+        ? 'Evet! Voyra Tours paketlerinde belirtilen tüm iç hat uçuşları (İstanbul - Kapadokya, İzmir, Denizli vb.) 15 kg kayıtlı bagaj ve 8 kg el bagajı hakkıyla dahildir. İndiğinizde rehberiniz veya VIP transfer kaptanımız sizi havalimanı çıkış kapısında isminizin yazılı olduğu pano ile karşılar.'
+        : 'Yes! All domestic flights indicated in our itineraries (e.g., Istanbul to Cappadocia, Izmir, Denizli, Antalya) include 15 kg checked luggage plus cabin baggage. Upon touchdown, your private chauffeur awaits you at the arrivals gate holding a personalized name board.',
     },
     {
       cat: 'hotels',
