@@ -149,13 +149,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <a
-            href="https://wa.me/905321234567?text=Hello%20Voyra%20Tours,%20I%20would%20like%20to%20inquire%20about%20Turkey%20tours"
+            href="https://wa.me/905335348806?text=Hello%20Voyra%20Tours,%20I%20would%20like%20to%20inquire%20about%20Turkey%20tours"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-1 text-[#009999] hover:text-[#008080] transition font-medium"
           >
             <MessageSquare className="w-3.5 h-3.5 text-[#009999]" />
-            <span className="font-semibold">+90 532 123 45 67</span>
+            <span className="font-semibold">+90 533 534 88 06</span>
           </a>
         </div>
       </div>
@@ -409,13 +409,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <div className="pt-3 flex flex-col gap-2">
               <a
-                href="https://wa.me/905321234567"
+                href="https://wa.me/905335348806"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-medium text-sm flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>WhatsApp: +90 532 123 45 67</span>
+                <span>WhatsApp: +90 533 534 88 06</span>
               </a>
             </div>
           </div>

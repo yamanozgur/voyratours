@@ -31,8 +31,8 @@ export const WhyVoyraPage: React.FC<WhyVoyraPageProps> = ({ language }) => {
       icon: <ShieldCheck className="w-6 h-6 text-[#009999]" />,
       title: isTr ? 'TÜRSAB A-Grubu Yasal Güvence' : 'TÜRSAB A-Grade Certified Agency',
       desc: isTr
-        ? 'T.C. Kültür ve Turizm Bakanlığı denetimli A-Grubu Seyahat Acentası işletme belgemizle (Belge No: 12480) tüm rezervasyonlarınız yasal teminat altındadır.'
-        : 'Fully bonded, licensed, and insured member of the Association of Turkish Travel Agencies (License #12480). Your payments, safety, and bookings are 100% legally protected.',
+        ? 'T.C. Kültür ve Turizm Bakanlığı denetimli A-Grubu Seyahat Acentası işletme belgemizle tüm rezervasyonlarınız yasal teminat altındadır.'
+        : 'Fully bonded, licensed, and insured member of the Association of Turkish Travel Agencies. Your payments, safety, and bookings are 100% legally protected.',
     },
     {
       icon: <Building className="w-6 h-6 text-[#009999]" />,
@@ -110,7 +110,7 @@ export const WhyVoyraPage: React.FC<WhyVoyraPageProps> = ({ language }) => {
         title={isTr ? 'Neden Voyra? | TÜRSAB Güvencesi & Butik Seyahat' : 'Why Voyra Tours | TURSAB Bonded & Curated Travel'}
         description={
           isTr
-            ? 'TÜRSAB A-Grubu lisanslı (No: 12480) güvencemiz, otantik mağara otellerimiz, lisanslı tarihçi rehberlerimiz ve zorunlu alışverişsiz seyahat felsefemiz.'
+            ? 'TÜRSAB A-Grubu lisanslı güvencemiz, otantik mağara otellerimiz, lisanslı tarihçi rehberlerimiz ve zorunlu alışverişsiz seyahat felsefemiz.'
             : 'TURSAB A-Grade licensed agency, boutique cave hotels, expert scholar guides, domestic flights included, and zero commercial shopping traps.'
         }
         language={language}

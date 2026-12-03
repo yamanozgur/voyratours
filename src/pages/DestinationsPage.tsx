@@ -34,7 +34,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Kapadokya',
       taglineEn: 'Surreal Fairy Chimneys & Hot Air Balloons',
       taglineTr: 'Peri Bacaları & Sıcak Hava Balonları',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/cappadocia.svg',
       descriptionEn:
         'A magical wonderland sculpted by volcanic erosion and early Christian history. Drift in hot air balloons at sunrise over Goreme Valley, sleep in centuries-old authentic cave suites, and explore subterranean underground cities.',
       descriptionTr:
@@ -51,7 +51,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Pamukkale',
       taglineEn: 'White Mineral Travertines & Cleopatra Antique Pool',
       taglineTr: 'Beyaz Mineral Travertenler & Kleopatra Antik Havuzu',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/pamukkale.svg',
       descriptionEn:
         'Marvel at the breathtaking tiered white calcium cascades of Pamukkale and bathe in the thermal mineral waters of Cleopatra’s ancient antique pool amidst sunken Roman marble columns.',
       descriptionTr:
@@ -68,7 +68,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Efes',
       taglineEn: 'Greco-Roman Metropolis & Library of Celsus',
       taglineTr: 'Antik Roma İhtişamı & Celsus Kütüphanesi',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/ephesus.svg',
       descriptionEn:
         'Walk the preserved marble streets where Cleopatra and Mark Antony once strolled. Marvel at the grand Library of Celsus, the Great Theatre, and visit the peaceful House of Virgin Mary.',
       descriptionTr:
@@ -85,7 +85,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Antalya',
       taglineEn: 'Historic Kaleiçi Old Town & Roman Theatres',
       taglineTr: 'Tarihi Kaleiçi Sokakları & Roma Tiyatroları',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/antalya.svg',
       descriptionEn:
         'Discover the jewel of the Mediterranean where historic Ottoman-era stone mansions meet Roman city walls in Kaleiçi, alongside the majestic Aspendos amphitheatre and Düden waterfalls.',
       descriptionTr:
@@ -102,7 +102,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'İstanbul',
       taglineEn: 'Where East Meets West Across the Bosphorus',
       taglineTr: 'Boğaz’ın İki Yakasında Doğu ve Batı',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/istanbul.svg',
       descriptionEn:
         'The historic imperial capital connecting Europe and Asia. Explore Hagia Sophia, the Blue Mosque, Topkapi Palace, private Bosphorus yacht cruises at sunset, and the bustling spice scents of the centuries-old Grand Bazaar.',
       descriptionTr:
@@ -119,7 +119,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Çanakkale & Gelibolu',
       taglineEn: 'Historic Battlefields of 1915 & ANZAC Cove',
       taglineTr: '1915 Çanakkale Zaferi & Anzak Koyu',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/canakkale.svg',
       descriptionEn:
         'A deeply moving historic journey along the Dardanelles Strait visiting ANZAC Cove, Lone Pine, Chunuk Bair, and the historic memorial sites of the Gallipoli campaign.',
       descriptionTr:
@@ -136,7 +136,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Truva',
       taglineEn: 'Homeric Epics & The Legendary Trojan Wooden Horse',
       taglineTr: 'Homeros Destanları & Efsanevi Truva Tahta Atı',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/troy.svg',
       descriptionEn:
         'Step into the myth of Homer’s Iliad at the 4,000-year-old archaeological site of Troy, the iconic Wooden Horse, and the award-winning Troy Museum.',
       descriptionTr:
@@ -153,7 +153,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ language }) 
       nameTr: 'Büyük Türkiye Rotaları',
       taglineEn: 'Multi-Region Seamless Comprehensive Odysseys',
       taglineTr: 'Çok Bölgeli Kapsamlı Türkiye Turu',
-      image: DEFAULT_DESTINATION_IMAGE,
+      image: './images/destinations/multi-region.svg',
       descriptionEn:
         'The ultimate Turkey discovery combining Istanbul, Cappadocia, Ephesus, and Pamukkale into one seamless, stress-free route connected by domestic flights and premier boutique lodgings.',
       descriptionTr:

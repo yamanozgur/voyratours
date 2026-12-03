@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFormSender, FormError } from '../utils/useFormSender';
 import { Link } from 'react-router-dom';
 import { Language } from '../types';
 import { SEOHead } from '../components/SEOHead';
@@ -28,17 +29,19 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const form = useFormSender();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    const ok = await form.send(subject || 'Contact form', { name, email, phone, subject, message });
+    if (ok) setSubmitted(true);
   };
 
   const handleWhatsApp = () => {
     const text = isTr
       ? `Merhaba Voyra Tours! İletişime geçmek istiyorum.%0A%0Aİsim: ${name}%0AKonu: ${subject}%0AMesaj: ${message}`
       : `Hello Voyra Tours! I would like to inquire about Turkey travel.%0A%0AName: ${name}%0ASubject: ${subject}%0AMessage: ${message}`;
-    window.open(`https://wa.me/905321234567?text=${text}`, '_blank');
+    window.open(`https://wa.me/905335348806?text=${text}`, '_blank');
   };
 
   return (
@@ -88,23 +91,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-6">
               <h2 className="text-xl font-bold font-serif-luxury text-slate-900">
-                {isTr ? 'Merkez Ofis & İletişim' : 'Headquarters & Direct Lines'}
+                {isTr ? 'İletişim' : 'Direct Lines'}
               </h2>
 
               <div className="space-y-4 text-xs sm:text-sm">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#e6f8f8] text-[#009999] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="block font-bold text-slate-900 mb-0.5">
-                      {isTr ? 'İstanbul Ofisi' : 'Istanbul Office'}
-                    </span>
-                    <p className="text-slate-600 leading-relaxed font-light">
-                      Divanyolu Caddesi No: 42, Sultanahmet, Fatih, 34122 İstanbul, Türkiye
-                    </p>
-                  </div>
-                </div>
 
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#e6f8f8] text-[#009999] flex items-center justify-center shrink-0">
@@ -114,8 +104,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     <span className="block font-bold text-slate-900 mb-0.5">
                       {isTr ? 'Telefon Numarası' : 'Direct Telephone'}
                     </span>
-                    <a href="tel:+902125184040" className="text-[#009999] font-semibold hover:underline">
-                      +90 (212) 518 40 40
+                    <a href="tel:+905335348806" className="text-[#009999] font-semibold hover:underline">
+                      +90 533 534 88 06
                     </a>
                   </div>
                 </div>
@@ -129,12 +119,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                       WhatsApp 7/24 Concierge
                     </span>
                     <a
-                      href="https://wa.me/905321234567"
+                      href="https://wa.me/905335348806"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-emerald-600 font-semibold hover:underline"
                     >
-                      +90 532 123 45 67
+                      +90 533 534 88 06
                     </a>
                   </div>
                 </div>
@@ -179,7 +169,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     {isTr ? 'TÜRSAB A-Grubu Seyahat Acentası' : 'TÜRSAB A-Grade Travel Agency'}
                   </span>
                   <span className="text-[11px] text-slate-500">
-                    {isTr ? 'Belge No: 12480 • T.C. Kültür ve Turizm Bakanlığı' : 'License #12480 • Republic of Turkey Ministry of Tourism'}
+                    {isTr ? 'T.C. Kültür ve Turizm Bakanlığı' : 'Republic of Turkey Ministry of Tourism'}
                   </span>
                 </div>
               </div>
@@ -277,6 +267,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                       />
                     </div>
 
+                    <FormError show={form.failed} language={language} />
+
                     <div className="pt-3 flex flex-col sm:flex-row items-center gap-3 justify-end">
                       <button
                         type="button"
@@ -289,6 +281,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
 
                       <button
                         type="submit"
+                        disabled={form.sending}
                         className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#009999] hover:bg-[#008080] text-white font-bold text-xs tracking-wider transition flex items-center justify-center gap-2 shadow-md shadow-[#009999]/25 cursor-pointer"
                       >
                         <Send className="w-4 h-4" />

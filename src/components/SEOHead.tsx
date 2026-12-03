@@ -12,6 +12,8 @@ interface SEOHeadProps {
   faqItems?: Array<{ question: string; answer: string }>;
 }
 
+const SITE_URL = import.meta.env.VITE_SITE_URL as string;
+
 export const SEOHead: React.FC<SEOHeadProps> = ({
   title,
   description,
@@ -54,12 +56,14 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         ? 'İstanbul çıkışlı butik Kapadokya, Efes, Pamukkale ve özel Türkiye turları. Lüks mağara oteller, VIP transferler ve hava muhalefeti iade garantili balon uçuşu.'
         : 'Curated boutique Turkey travel packages, cave hotels in Cappadocia, and licensed private guided tours across Turkey with 100% weather refund guarantee.');
 
-    const finalImage =
-      image ||
-      tour?.heroImage ||
-      'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1200&q=85';
+    // Social networks need an absolute, non-SVG image
+    const candidate = image || tour?.heroImage || '';
+    const finalImage = new URL(
+      candidate && !candidate.endsWith('.svg') ? candidate : './asset/main1.jpg',
+      `${SITE_URL}/`
+    ).href;
 
-    const fullUrl = `https://voyratours.com${location.pathname}${location.search}`;
+    const fullUrl = `${SITE_URL}/#${location.pathname}${location.search}`;
 
     updateMeta('description', finalDesc);
     updateMeta('og:title', finalTitle, true);
@@ -77,7 +81,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', fullUrl);
+    canonical.setAttribute('href', `${SITE_URL}/`);
 
     // 5. Injected dynamic JSON-LD for rich snippets
     const scriptId = 'voyra-page-schema';
@@ -104,7 +108,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
           validFrom: '2026-01-01',
           url: fullUrl,
         },
-        image: [tour.heroImage, ...(tour.galleryImages || [])],
+        image: [finalImage],
         itinerary: {
           '@type': 'ItemList',
           numberOfItems: tour.itinerary?.length || tour.durationDays,
@@ -121,7 +125,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         provider: {
           '@type': 'TravelAgency',
           name: 'Voyra Tours',
-          url: 'https://voyratours.com',
+          url: `${SITE_URL}/`,
         },
       };
     } else if (schemaType === 'faq' && faqItems && faqItems.length > 0) {

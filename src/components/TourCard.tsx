@@ -1,7 +1,7 @@
 import React from 'react';
 import { Clock, MapPin, Users, Plane, Check, ArrowRight, MessageSquare } from 'lucide-react';
 import { Currency, Language, TourPackage } from '../types';
-import { formatPrice } from '../utils/currency';
+import { formatPrice, formatTourPrice } from '../utils/currency';
 
 interface TourCardProps {
   tour: TourPackage;
@@ -135,7 +135,7 @@ export const TourCard: React.FC<TourCardProps> = ({
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="text-xl font-bold font-serif-luxury text-slate-900">
-                {formatPrice(tour.priceEUR, currency)}
+                {formatTourPrice(tour, currency)}
               </span>
               {tour.originalPriceEUR && (
                 <span className="text-[11px] text-slate-400 line-through">
@@ -150,8 +150,8 @@ export const TourCard: React.FC<TourCardProps> = ({
 
           <div className="flex items-center gap-1.5">
             <a
-              href={`https://wa.me/905321234567?text=${encodeURIComponent(
-                `Hello Voyra Tours, I am interested in booking: ${tour.title} (${formatPrice(tour.priceEUR, currency)}/person). Could you provide availability?`
+              href={`https://wa.me/905335348806?text=${encodeURIComponent(
+                `Hello Voyra Tours, I am interested in booking: ${tour.title} (${formatTourPrice(tour, currency)}/person). Could you provide availability?`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

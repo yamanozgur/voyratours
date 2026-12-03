@@ -74,8 +74,8 @@ app.post("/api/ai-chat", async (req, res) => {
   const isTr = userLanguage === "tr";
 
   const defaultWelcomeFallback = isTr
-    ? "Merhaba! Voyra Tours Seyahat Danışmanına hoş geldiniz. Şu anda sistemimizde kısa süreli bir yoğunluk yaşanıyor, ancak seyahat uzmanlarımıza doğrudan WhatsApp (+90 532 000 0000) üzerinden dilediğiniz an yazabilir veya tur detaylarını inceleyebilirsiniz. Size nasıl yardımcı olabilirim?"
-    : "Hello! Welcome to Voyra Tours Travel Concierge. Our travel specialists are also readily available on WhatsApp (+90 532 000 0000) to assist you with custom quotes, balloon flights, and tour packages. How may I help you today?";
+    ? "Merhaba! Voyra Tours Seyahat Danışmanına hoş geldiniz. Şu anda sistemimizde kısa süreli bir yoğunluk yaşanıyor, ancak seyahat uzmanlarımıza doğrudan WhatsApp (+90 533 534 88 06) üzerinden dilediğiniz an yazabilir veya tur detaylarını inceleyebilirsiniz. Size nasıl yardımcı olabilirim?"
+    : "Hello! Welcome to Voyra Tours Travel Concierge. Our travel specialists are also readily available on WhatsApp (+90 533 534 88 06) to assist you with custom quotes, balloon flights, and tour packages. How may I help you today?";
 
   try {
     if (!Array.isArray(messages) || messages.length === 0) {
@@ -134,7 +134,7 @@ When a visitor asks for information about a destination (especially Cappadocia, 
    - 💰 **Budget & Hotel Style (Bütçe ve Konaklama Tarzı):** Ask if they prefer an authentic boutique cave hotel (comfortable & authentic) or a luxury panoramic cave suite with private jacuzzi and balloon-view terrace.
    - 🎈 **Must-Have Experiences (Öncelikli Deneyimler):** Mention signature optional activities (Gün doğumu sıcak hava balon uçuşu - %100 hava muhalefeti iade garantili, gün batımı ATV safari, Türk Gecesi veya çömlek atölyesi).
    - 👥 **Group / Style (Kişi Sayısı ve Seyahat Tipi):** Inquire if this is a romantic honeymoon/couples trip, family with children, or friends.
-4. If the user replies with their duration, budget, or dates, immediately recommend the tailored package, clearly outline inclusions (iç hat uçak biletleri, VIP Mercedes transferler, butik otel, lisanslı rehber, müze biletleri), and provide clear next steps or WhatsApp assistance (+90 532 000 0000).
+4. If the user replies with their duration, budget, or dates, immediately recommend the tailored package, clearly outline inclusions (iç hat uçak biletleri, VIP Mercedes transferler, butik otel, lisanslı rehber, müze biletleri), and provide clear next steps or WhatsApp assistance (+90 533 534 88 06).
 
 ${catalogSection}
 ${destSection}

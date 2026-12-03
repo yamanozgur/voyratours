@@ -16,6 +16,7 @@ import { WhyVoyraPage } from './pages/WhyVoyraPage';
 import { FAQPage } from './pages/FAQPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
+import { LegalPage } from './pages/LegalPage';
 
 import { Currency, Language, TourPackage } from './types';
 import { TOURS_DATA } from './data/toursData';
@@ -145,6 +146,9 @@ export default function App() {
             path="/admin"
             element={<AdminPage language={language} currency={currency} onSelectTour={setActiveTour} />}
           />
+          <Route path="/privacy" element={<LegalPage doc="privacy" language={language} />} />
+          <Route path="/terms" element={<LegalPage doc="terms" language={language} />} />
+          <Route path="/cancellation" element={<LegalPage doc="cancellation" language={language} />} />
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

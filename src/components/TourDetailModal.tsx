@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFormSender, FormError } from '../utils/useFormSender';
 import {
   X,
   Star,
@@ -19,7 +20,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Currency, Language, TourPackage } from '../types';
-import { formatPrice } from '../utils/currency';
+import { formatPrice, formatTourPrice } from '../utils/currency';
 
 interface TourDetailModalProps {
   tour: TourPackage | null;
@@ -65,6 +66,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
   const [travelerPhone, setTravelerPhone] = useState<string>('');
   const [specialNotes, setSpecialNotes] = useState<string>('');
   const [inquirySubmitted, setInquirySubmitted] = useState<boolean>(false);
+  const form = useFormSender();
 
   // Pricing math
   const basePriceEUR = tour.priceEUR;
@@ -144,9 +146,14 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
     },
   }[language];
 
-  const handleInquirySubmit = (e: React.FormEvent) => {
+  const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setInquirySubmitted(true);
+    const ok = await form.send(`Booking request: ${tour.title}`, {
+      tour: tour.title, date: travelDate, adults, children, format: tourTier === 'private' ? 'Private VIP' : 'Small Group',
+      balloon: addBalloon ? 'Yes' : 'No', estimatedTotal: formatPrice(totalCostEUR, currency),
+      name: travelerName, email: travelerEmail, phone: travelerPhone, notes: specialNotes,
+    });
+    if (ok) setInquirySubmitted(true);
   };
 
   const whatsappMessage = encodeURIComponent(
@@ -172,12 +179,13 @@ Could you please confirm availability and provide details?`
               <MapPin className="w-3.5 h-3.5 text-[#12bbba]" />
               <span>{destination}</span>
             </span>
-            <span className="hidden sm:inline-block text-stone-300">|</span>
-            <div className="hidden sm:flex items-center gap-1 text-xs text-stone-600">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span className="font-bold text-stone-900">{tour.rating}</span>
-              <span>({tour.reviewsCount} reviews)</span>
-            </div>
+            {tour.reviewsCount > 0 && (
+              <div className="hidden sm:flex items-center gap-1 text-xs text-stone-600">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span className="font-bold text-stone-900">{tour.rating}</span>
+                <span>({tour.reviewsCount} reviews)</span>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -312,7 +320,7 @@ Could you please confirm availability and provide details?`
 
                         {isExpanded && (
                           <div className="px-5 pb-5 pt-1 space-y-3 text-xs sm:text-sm border-t border-[#d8f4f4] text-stone-700">
-                            <p className="leading-relaxed">{dayDesc}</p>
+                            <p className="leading-relaxed whitespace-pre-line">{dayDesc}</p>
                             
                             {/* Day tags */}
                             <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -333,12 +341,14 @@ Could you please confirm availability and provide details?`
                                 </span>{' '}
                                 {dayMeals.join(', ')}
                               </div>
+                              {dayOvernight && (
                               <div>
                                 <span className="font-semibold text-stone-700">
                                   {isTr ? 'Konaklama:' : 'Overnight:'}
                                 </span>{' '}
                                 {dayOvernight}
                               </div>
+                              )}
                             </div>
                           </div>
                         )}
@@ -422,10 +432,16 @@ Could you please confirm availability and provide details?`
                   </span>
                   <div className="flex items-baseline gap-2 mt-1">
                     <span className="text-3xl font-bold font-serif-luxury text-stone-900">
-                      {formatPrice(effectiveBasePerPerson, currency)}
+                      {tourTier === 'group' ? formatTourPrice(tour, currency) : formatPrice(effectiveBasePerPerson, currency)}
                     </span>
                     <span className="text-xs text-stone-500">/ person</span>
                   </div>
+                  {tour.priceSingleEUR && (
+                    <p className="text-xs text-stone-600 mt-1">
+                      {isTr ? 'Çift kişilik odada kişi başı. Tek kişilik oda: ' : 'Per person in a double room. Single room: '}
+                      <strong>{formatTourPrice(tour, currency, 'single')}</strong>
+                    </p>
+                  )}
                 </div>
 
                 {inquirySubmitted ? (
@@ -434,7 +450,7 @@ Could you please confirm availability and provide details?`
                     <h4 className="font-bold text-emerald-950 text-base">{t.inquirySuccessTitle}</h4>
                     <p className="text-xs text-emerald-800 leading-relaxed">{t.inquirySuccessDesc}</p>
                     <a
-                      href={`https://wa.me/905321234567?text=${whatsappMessage}`}
+                      href={`https://wa.me/905335348806?text=${whatsappMessage}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition"
@@ -609,17 +625,20 @@ Could you please confirm availability and provide details?`
                       />
                     </div>
 
+                    <FormError show={form.failed} language={language} />
+
                     {/* Actions */}
                     <div className="space-y-2 pt-2">
                       <button
                         type="submit"
+                        disabled={form.sending}
                         className="w-full py-3 rounded-xl bg-[#12bbba] hover:bg-[#0fa8a7] text-white font-bold text-xs tracking-wider transition shadow-md shadow-[#12bbba]/25 cursor-pointer"
                       >
                         {t.submitBtn}
                       </button>
 
                       <a
-                        href={`https://wa.me/905321234567?text=${whatsappMessage}`}
+                        href={`https://wa.me/905335348806?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-xs"

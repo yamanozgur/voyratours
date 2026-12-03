@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFormSender, FormError } from '../utils/useFormSender';
 import { Link } from 'react-router-dom';
 import { Language } from '../types';
 import { SEOHead } from '../components/SEOHead';
@@ -47,6 +48,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
   const [contactPhone, setContactPhone] = useState<string>('');
   const [specialNotes, setSpecialNotes] = useState<string>('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const form = useFormSender();
 
   const toggleDestination = (id: string) => {
     if (selectedDestinations.includes(id)) {
@@ -66,16 +68,21 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    const ok = await form.send('Tailor-made trip request', {
+      name: contactName, email: contactEmail, phone: contactPhone,
+      destinations: selectedDestinations.join(', '), duration, hotel: hotelTier, travelers,
+      dates: travelMonth, interests: specialInterests.join(', '), notes: specialNotes,
+    });
+    if (ok) setIsSubmitted(true);
   };
 
   const openWhatsAppInquiry = () => {
     const text = isTr
       ? `Merhaba Voyra Tours! Kişiye özel seyahat planı oluşturmak istiyorum.%0A%0Aİsim: ${contactName}%0ABölgeler: ${selectedDestinations.join(', ')}%0ASüre: ${duration} gün%0AÖzel Notlar: ${specialNotes}`
       : `Hello Voyra Tours! I would like to design a tailor-made private Turkey itinerary.%0A%0AName: ${contactName}%0ARegions: ${selectedDestinations.join(', ')}%0ADuration: ${duration} days%0ANotes: ${specialNotes}`;
-    window.open(`https://wa.me/905321234567?text=${text}`, '_blank');
+    window.open(`https://wa.me/905335348806?text=${text}`, '_blank');
   };
 
   return (
@@ -138,7 +145,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
               {isTr ? 'TÜRSAB A Grubu Güvencesi' : 'TÜRSAB Licensed'}
             </span>
             <span className="text-[11px] text-slate-500">
-              {isTr ? 'Kayıt No: 12480' : 'License #12480'}
+              {isTr ? 'Yetkili seyahat acentası' : 'Licensed travel agency'}
             </span>
           </div>
           <div className="p-2">
@@ -484,6 +491,8 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
                     />
                   </div>
 
+                  <FormError show={form.failed} language={language} />
+
                   <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
                     <button
                       type="button"
@@ -505,6 +514,7 @@ export const TailorMadePage: React.FC<TailorMadePageProps> = ({ language }) => {
 
                       <button
                         type="submit"
+                        disabled={form.sending}
                         className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#009999] hover:bg-[#008080] text-white font-bold text-xs tracking-wider transition flex items-center justify-center gap-2 shadow-md shadow-[#009999]/25 cursor-pointer"
                       >
                         <Send className="w-4 h-4" />

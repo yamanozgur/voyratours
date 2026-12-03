@@ -3,7 +3,7 @@ import { sanitizeTourDestinations, syncDestinationsWithAllTours, normalizeImageU
 import { condenseTourOverview } from '../utils/docxTourParser';
 import seedTours from './seedTours.json';
 
-const STORAGE_KEY = 'voyra_admin_tours_v1';
+const STORAGE_KEY = 'voyra_admin_tours_v2';
 
 // Known dummy tour IDs to remove completely
 export const DUMMY_TOUR_IDS = new Set([
@@ -112,11 +112,11 @@ export let TOURS_DATA: TourPackage[] = (() => {
               overviewTr: condenseTourOverview(t.overviewTr),
               heroImage:
                 !t.heroImage?.trim() || t.heroImage.includes('1570939274717-7eda259b50ed')
-                  ? './asset/default.jpg'
+                  ? './images/placeholder.svg'
                   : t.heroImage,
               galleryImages: t.galleryImages?.map((img) =>
                 img.includes('1570939274717-7eda259b50ed')
-                  ? './asset/default.jpg'
+                  ? './images/placeholder.svg'
                   : img
               ),
             })
@@ -165,7 +165,7 @@ export function resetToursToDefault(): TourPackage[] {
   return TOURS_DATA;
 }
 
-export const DESTINATIONS_STORAGE_KEY = 'voyra_destinations_v1';
+export const DESTINATIONS_STORAGE_KEY = 'voyra_destinations_v2';
 
 // No hardcoded dummy destinations - initialized empty
 export const INITIAL_DESTINATIONS_DATA: DestinationInfo[] = [];

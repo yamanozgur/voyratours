@@ -75,7 +75,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language }) => {
         ? 'Rezervasyon ve ödeme süreci nasıl işler? İptal şartları nelerdir?'
         : 'What is the booking and payment process, and what is your cancellation policy?',
       a: isTr
-        ? 'Rezervasyonunuzu onaylamak için %25 - %30 ön ödeme yeterlidir; bakiye seyahatten önce veya varışta ödenebilir. Tur başlangıç tarihine 15 gün kalana kadar yapılan iptallerde iç hat uçak bileti kesintileri hariç ödemeniz iade edilir. İptal güvencesi detayları sözleşmenizde şeffafça yer alır.'
+        ? 'Rezervasyonunuzu onaylamak için %25 ön ödeme yeterlidir; bakiye seyahatten önce veya varışta ödenebilir. Tur başlangıç tarihine 15 gün kalana kadar yapılan iptallerde iç hat uçak bileti kesintileri hariç ödemeniz iade edilir. İptal güvencesi detayları sözleşmenizde şeffafça yer alır.'
         : 'To secure your dates and hotel bookings, a 25% deposit is required upon confirmation. The remaining balance can be settled prior to departure. Free cancellations are offered up to 15 days before arrival (less non-refundable airline ticket fees). Full terms are detailed in your booking confirmation.',
     },
     {
@@ -235,7 +235,7 @@ export const FAQPage: React.FC<FAQPageProps> = ({ language }) => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/905321234567"
+              href="https://wa.me/905335348806"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold tracking-wider flex items-center gap-2 shadow-sm"

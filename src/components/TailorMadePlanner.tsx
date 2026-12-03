@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useFormSender, FormError } from '../utils/useFormSender';
 import {
   X,
   Sparkles,
@@ -49,6 +50,7 @@ export const TailorMadePlanner: React.FC<TailorMadePlannerProps> = ({
   const [phone, setPhone] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const form = useFormSender();
 
   const toggleDestination = (id: string) => {
     if (selectedDestinations.includes(id)) {
@@ -129,9 +131,13 @@ export const TailorMadePlanner: React.FC<TailorMadePlannerProps> = ({
     { id: 'photography', label: isTr ? 'Fotoğrafçılık Noktaları' : 'Landscape & Photography' },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    const ok = await form.send('Quick trip planner request', {
+      name, email, phone, destinations: selectedDestinations.join(', '), duration, travelers: guestCount,
+      date: approxDate, hotel: hotelTier, interests: selectedInterests.join(', '), notes,
+    });
+    if (ok) setIsSubmitted(true);
   };
 
   const customSummaryMessage = encodeURIComponent(
@@ -197,7 +203,7 @@ Please reach out with a personalized proposal.`
 
               <div className="pt-4 max-w-sm mx-auto space-y-3">
                 <a
-                  href={`https://wa.me/905321234567?text=${customSummaryMessage}`}
+                  href={`https://wa.me/905335348806?text=${customSummaryMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20"
@@ -478,6 +484,8 @@ Please reach out with a personalized proposal.`
                     />
                   </div>
 
+                  <FormError show={form.failed} language={language} />
+
                   <div className="flex justify-between items-center pt-4">
                     <button
                       type="button"
@@ -488,6 +496,7 @@ Please reach out with a personalized proposal.`
                     </button>
                     <button
                       type="submit"
+                      disabled={form.sending}
                       className="px-6 py-3 rounded-xl bg-[#12bbba] hover:bg-[#0fa8a7] text-white font-bold tracking-wide shadow-md shadow-[#12bbba]/25 cursor-pointer"
                     >
                       {t.submitBtn}

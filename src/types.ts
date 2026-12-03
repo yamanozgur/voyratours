@@ -42,6 +42,9 @@ export interface TourPackage {
   durationNights: number;
   priceEUR: number; // Base price per person in EUR
   originalPriceEUR?: number;
+  priceUSD?: number; // fixed USD price from the tour document
+  priceSingleEUR?: number; // single room, per person
+  priceSingleUSD?: number;
   rating: number;
   reviewsCount: number;
   groupType: 'Small Group' | 'Private VIP' | 'Customizable';

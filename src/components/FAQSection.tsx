@@ -65,8 +65,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ language }) => {
         ? 'Rezervasyon ve ödeme süreci nasıl işliyor? Güvenilir mi?'
         : 'What is the booking deposit, payment, and cancellation policy?',
       a: isTr
-        ? 'Rezervasyonunuzu güvenceye almak için %20 ön ödeme yeterlidir; bakiye tutarı tur başlangıcında ödenebilir. Tur tarihine 15 günden fazla süre kala yapılan iptallerde iç hat uçak biletleri haricindeki tüm ön ödeme iade edilir. Şirketimiz TÜRSAB A-Grubu yetkili seyahat acentesidir.'
-        : 'We require a 20% deposit to secure domestic flights, cave hotel suites, and balloon slots. The balance can be completed upon arrival in Istanbul. Cancellations made 15+ days prior to travel receive full refunds (excluding non-refundable airline ticketing fees). We are an official TÜRSAB A-Grade licensed agency.',
+        ? 'Rezervasyonunuzu güvenceye almak için %25 ön ödeme yeterlidir; bakiye tutarı tur başlangıcında ödenebilir. Tur tarihine 15 günden fazla süre kala yapılan iptallerde iç hat uçak biletleri haricindeki tüm ön ödeme iade edilir. Şirketimiz TÜRSAB A-Grubu yetkili seyahat acentesidir.'
+        : 'We require a 25% deposit to secure domestic flights, cave hotel suites, and balloon slots. The balance can be completed upon arrival in Istanbul. Cancellations made 15+ days prior to travel receive full refunds (excluding non-refundable airline ticketing fees). We are an official TÜRSAB A-Grade licensed agency.',
     },
   ];
 
@@ -125,7 +125,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ language }) => {
             {t.stillQuestions}
           </p>
           <a
-            href="https://wa.me/905321234567?text=Hello%20Voyra%20Tours,%20I%20have%20a%20question%20about%20your%20Turkey%20tours"
+            href="https://wa.me/905335348806?text=Hello%20Voyra%20Tours,%20I%20have%20a%20question%20about%20your%20Turkey%20tours"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#12bbba] hover:bg-[#0fa8a7] text-white font-semibold text-xs transition shadow-sm shadow-[#12bbba]/25 cursor-pointer"

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useFormSender, FormError } from '../utils/useFormSender';
 import { Link } from 'react-router-dom';
 import {
   Compass,
@@ -29,6 +30,7 @@ export const Footer: React.FC<FooterProps> = ({
   const isTr = language === 'tr';
   const [emailSubscribed, setEmailSubscribed] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
+  const form = useFormSender();
   const [destList, setDestList] = useState(DESTINATIONS_DATA);
 
   useEffect(() => {
@@ -62,9 +64,8 @@ export const Footer: React.FC<FooterProps> = ({
       aboutText: 'Voyra Tours is an Istanbul-based boutique travel agency specializing in tailor-made Turkey itineraries, small-group cultural journeys, cave hotel experiences in Cappadocia, and licensed private guiding.',
       quickLinks: 'Quick Links',
       destinationsTitle: 'Destinations',
-      contactTitle: 'Istanbul Headquarters',
-      tursabBadge: 'TÜRSAB Licensed Travel Agency (A-Grade License No: 12480)',
-      address: 'Alemdar Mah. Divanyolu Cad. No: 42, Sultanahmet, Fatih / Istanbul, Turkey',
+      contactTitle: 'Contact',
+      tursabBadge: 'TÜRSAB Licensed Travel Agency',
       hours: 'Mon - Sun: 08:30 - 20:00 (GMT+3)',
       newsletterTitle: 'Exclusive Turkey Travel Offers',
       newsletterDesc: 'Join our private newsletter for early balloon slots, boutique hotel upgrades, and seasonal Turkey guides.',
@@ -81,9 +82,8 @@ export const Footer: React.FC<FooterProps> = ({
       aboutText: 'Voyra Tours, İstanbul merkezli, kişiye özel Türkiye turları, Kapadokya mağara oteli deneyimleri, Efes ve Pamukkale kültür gezileri ile lisanslı VIP rehberlik hizmetinde uzmanlaşmış butik seyahat acentesidir.',
       quickLinks: 'Hızlı Bağlantılar',
       destinationsTitle: 'Popüler Rotalar',
-      contactTitle: 'İstanbul Merkez Ofis',
-      tursabBadge: 'TÜRSAB A-Grubu Yetkili Seyahat Acentesi (Belge No: 12480)',
-      address: 'Alemdar Mah. Divanyolu Cad. No: 42, Sultanahmet, Fatih / İstanbul, Türkiye',
+      contactTitle: 'İletişim',
+      tursabBadge: 'TÜRSAB A-Grubu Yetkili Seyahat Acentesi',
       hours: 'Haftanın 7 Günü: 08:30 - 20:00',
       newsletterTitle: 'Özel Tur Fırsatları & Bülten',
       newsletterDesc: 'Öncelikli balon uçuş kontenjanları, erken rezervasyon avantajları ve özel seyahat rehberlerimizden haberdar olun.',
@@ -97,9 +97,9 @@ export const Footer: React.FC<FooterProps> = ({
     },
   }[language];
 
-  const handleNewsletter = (e: React.FormEvent) => {
+  const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail) {
+    if (newsletterEmail && (await form.send('Newsletter signup', { email: newsletterEmail }))) {
       setEmailSubscribed(true);
       setNewsletterEmail('');
     }
@@ -202,10 +202,6 @@ export const Footer: React.FC<FooterProps> = ({
               {t.contactTitle}
             </h4>
             <ul className="space-y-2.5 text-xs text-teal-100">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#e0fbfc] shrink-0 mt-0.5" />
-                <span>{t.address}</span>
-              </li>
               <li className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#e0fbfc] shrink-0" />
                 <span>{t.hours}</span>
@@ -213,12 +209,12 @@ export const Footer: React.FC<FooterProps> = ({
               <li className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-[#e0fbfc] shrink-0" />
                 <a
-                  href="https://wa.me/905321234567"
+                  href="https://wa.me/905335348806"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition font-medium"
                 >
-                  WhatsApp: +90 532 123 45 67
+                  WhatsApp: +90 533 534 88 06
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -248,7 +244,8 @@ export const Footer: React.FC<FooterProps> = ({
               <span>{t.subscribedMsg}</span>
             </div>
           ) : (
-            <form onSubmit={handleNewsletter} className="flex w-full md:w-auto gap-2">
+            <form onSubmit={handleNewsletter} className="flex flex-wrap w-full md:w-auto gap-2">
+              <FormError show={form.failed} language={language} />
               <input
                 type="email"
                 required
@@ -259,6 +256,7 @@ export const Footer: React.FC<FooterProps> = ({
               />
               <button
                 type="submit"
+                disabled={form.sending}
                 className="px-5 py-2.5 rounded-xl bg-white hover:bg-teal-50 text-[#007f82] font-bold text-xs transition flex items-center gap-1.5 shrink-0 shadow-md cursor-pointer"
               >
                 <span>{t.subscribeBtn}</span>
@@ -271,9 +269,11 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom micro bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-teal-100/80 gap-4">
           <p>© {new Date().getFullYear()} Voyra Tours. {t.rights}</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
             <Link to="/admin" className="hover:text-white transition font-bold text-[#e0fbfc]">⚙️ Admin Panel</Link>
-            <Link to="/faq" className="hover:text-white transition">{t.cancellationPolicy}</Link>
+            <Link to="/privacy" className="hover:text-white transition">{t.privacy}</Link>
+            <Link to="/terms" className="hover:text-white transition">{t.terms}</Link>
+            <Link to="/cancellation" className="hover:text-white transition">{t.cancellationPolicy}</Link>
           </div>
         </div>
       </div>

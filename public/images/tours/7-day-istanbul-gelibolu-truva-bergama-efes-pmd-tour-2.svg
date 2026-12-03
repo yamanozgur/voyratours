@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fcd34d"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<circle cx="940" cy="170" r="70" fill="#fff" opacity=".35"/>
+<path d="M0 620 L260 470 L430 580 L660 420 L900 600 L1060 510 L1200 590 V800 H0Z" fill="#78350f" opacity=".55"/>
+<path d="M0 710 L300 600 L560 690 L820 580 L1200 700 V800 H0Z" fill="#78350f"/>
+<g font-family="Montserrat,Arial,sans-serif" text-anchor="middle" fill="#fff">
+<text x="600" y="300" font-size="48" font-weight="700">7-Day Istanbul, Gallipoli,</text>
+<text x="600" y="360" font-size="48" font-weight="700">Troy, Pergamon, Ephesus &amp;</text>
+<text x="600" y="420" font-size="48" font-weight="700">Priene Tour from Istanbul</text>
+<text x="600" y="490" font-size="24" letter-spacing="6" opacity=".85">PHOTO 2 COMING SOON</text>
+</g></svg>

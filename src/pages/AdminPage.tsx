@@ -311,7 +311,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
 
         if (
           !newTour.title ||
-          newTour.title.length > 70 ||
+          newTour.title.length > 110 ||
           newTour.title.toLowerCase().includes('your journey begins') ||
           newTour.title.toLowerCase().includes('day 1') ||
           newTour.title.toLowerCase().includes('number of guests')
@@ -324,14 +324,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
       if (newTour) {
         // Enforce Voyra default.jpg if heroImage is missing or using legacy Paris photo
         if (!newTour.heroImage || newTour.heroImage.includes('1570939274717-7eda259b50ed')) {
-          newTour.heroImage = './asset/default.jpg';
+          newTour.heroImage = './images/placeholder.svg';
         }
         if (!newTour.galleryImages || !Array.isArray(newTour.galleryImages) || newTour.galleryImages.length === 0) {
-          newTour.galleryImages = ['./asset/default.jpg'];
+          newTour.galleryImages = ['./images/placeholder.svg'];
         } else {
           newTour.galleryImages = newTour.galleryImages.map((img: string) =>
             img.includes('1570939274717-7eda259b50ed')
-              ? './asset/default.jpg'
+              ? './images/placeholder.svg'
               : img
           );
         }
@@ -395,10 +395,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
       reviewsCount: 1,
       groupType: 'Small Group',
       groupTypeTr: 'Küçük Grup',
-      heroImage: './asset/default.jpg',
+      heroImage: './images/placeholder.svg',
       galleryImages: [
-        './asset/default.jpg',
-        'https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=800&q=85',
+        './images/placeholder.svg',
+        './images/placeholder.svg',
       ],
       badge: 'Bestseller',
       badgeTr: 'Çok Satan',
