@@ -137,8 +137,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ language }) => {
                     <span className="block font-bold text-slate-900 mb-0.5">
                       {isTr ? 'E-posta' : 'Email Inquiries'}
                     </span>
-                    <a href="mailto:info@voyra.tours" className="text-[#009999] font-semibold hover:underline">
-                      info@voyra.tours
+                    <a href="mailto:info@voyratours.com" className="text-[#009999] font-semibold hover:underline">
+                      info@voyratours.com
                     </a>
                   </div>
                 </div>

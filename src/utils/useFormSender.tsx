@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Language } from '../types';
 
-// The site is static, so forms are e-mailed through FormSubmit (https://formsubmit.co).
-// The very first submission sends an activation link to this inbox; it must be clicked once.
-export const FORM_EMAIL = 'info@voyra.tours';
-const ENDPOINT = `https://formsubmit.co/ajax/${FORM_EMAIL}`;
+// Forms are e-mailed by our own PHP API (public/api/index.php, recipient set there).
+// Static hosting has no PHP, so there the visitor is pointed to WhatsApp.
+const ENDPOINT = './api/index.php?action=contact';
 
 export function useFormSender() {
   const [sending, setSending] = useState(false);
@@ -18,11 +17,11 @@ export function useFormSender() {
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: `Voyra Tours: ${subject}`, _template: 'table', ...fields }),
+        headers: { 'Content-Type': 'application/json', 'X-Voyra': '1' },
+        body: JSON.stringify({ subject, fields }),
       });
       const data = await res.json();
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.statusText);
+      if (!res.ok || data.ok !== true) throw new Error(data.error || res.statusText);
       return true;
     } catch (err) {
       console.error('Form delivery failed', err);

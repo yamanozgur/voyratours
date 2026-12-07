@@ -3,4 +3,6 @@
 // config.php dosyasını GitHub'a veya başka bir yere yüklemeyin.
 return [
     'password' => 'BURAYA-YENI-SIFRE',
+    // Formların gönderilmesi için info@voyratours.com posta hesabının şifresi:
+    'smtpPassword' => 'BURAYA-MAIL-SIFRESI',
 ];

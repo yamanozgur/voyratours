@@ -1,0 +1,92 @@
+// Photos shipped with the site (public/images/photos), used to fill tours that have no photo yet.
+export const PHOTO_LIBRARY: Record<string, { file: string; portrait?: boolean }[]> = {
+  cappadocia: [
+    { file: 'cappadocia-1.jpg' },
+    { file: 'cappadocia-2.jpg' },
+    { file: 'cappadocia-3.jpg' },
+    { file: 'cappadocia-4.jpg' },
+    { file: 'cappadocia-5.jpg' },
+    { file: 'cappadocia-6.jpg' },
+    { file: 'cappadocia-7.jpg' },
+    { file: 'cappadocia-8.jpg', portrait: true },
+  ],
+  pamukkale: [
+    { file: 'pamukkale-1.jpg' },
+    { file: 'pamukkale-2.jpg' },
+    { file: 'pamukkale-3.jpg' },
+    { file: 'pamukkale-4.jpg' },
+    { file: 'pamukkale-5.jpg', portrait: true },
+    { file: 'pamukkale-6.jpg' },
+    { file: 'pamukkale-7.jpg', portrait: true },
+    { file: 'pamukkale-8.jpg', portrait: true },
+    { file: 'pamukkale-9.jpg' },
+    { file: 'pamukkale-10.jpg', portrait: true },
+    { file: 'pamukkale-11.jpg', portrait: true },
+    { file: 'pamukkale-12.jpg' },
+  ],
+  ephesus: [
+    { file: 'ephesus-1.jpg' },
+    { file: 'ephesus-2.jpg' },
+    { file: 'ephesus-3.jpg' },
+    { file: 'ephesus-4.jpg' },
+    { file: 'ephesus-5.jpg' },
+  ],
+  priene: [
+    { file: 'priene-1.jpg' },
+    { file: 'priene-2.jpg' },
+    { file: 'priene-3.jpg' },
+    { file: 'priene-4.jpg', portrait: true },
+  ],
+  pergamon: [
+    { file: 'pergamon-1.jpg' },
+    { file: 'pergamon-2.jpg' },
+  ],
+  troy: [
+    { file: 'troy-1.jpg' },
+    { file: 'troy-2.jpg', portrait: true },
+    { file: 'troy-3.jpg', portrait: true },
+    { file: 'troy-4.jpg' },
+    { file: 'troy-5.jpg', portrait: true },
+  ],
+  canakkale: [
+    { file: 'canakkale-1.jpg' },
+    { file: 'canakkale-2.jpg' },
+    { file: 'canakkale-3.webp' },
+  ],
+  konya: [
+    { file: 'konya-1.jpg' },
+    { file: 'konya-2.jpg', portrait: true },
+    { file: 'konya-3.jpg', portrait: true },
+    { file: 'konya-4.jpg' },
+  ],
+  sema: [
+    { file: 'sema-1.jpg' },
+    { file: 'sema-2.jpg', portrait: true },
+    { file: 'sema-3.jpg', portrait: true },
+    { file: 'sema-4.jpg' },
+  ],
+  istanbul: [
+    { file: 'istanbul-1.jpg' },
+    { file: 'istanbul-2.jpg' },
+  ],
+  assos: [
+    { file: 'assos-1.jpg' },
+    { file: 'assos-2.jpg' },
+  ],
+  antalya: [
+    { file: 'antalya-1.jpg' },
+    { file: 'antalya-2.jpg' },
+    { file: 'antalya-3.jpg' },
+  ],
+  fethiye: [
+    { file: 'fethiye-1.jpg' },
+    { file: 'fethiye-2.jpg' },
+    { file: 'fethiye-3.jpg' },
+    { file: 'fethiye-4.jpg' },
+  ],
+  kas: [
+    { file: 'kas-1.jpg' },
+    { file: 'kas-2.jpg' },
+    { file: 'kas-3.jpg' },
+  ],
+};

@@ -18,7 +18,7 @@ interface Doc {
 }
 
 const PHONE = '+90 533 534 88 06';
-const EMAIL = 'info@voyra.tours';
+const EMAIL = 'info@voyratours.com';
 const UPDATED = { en: '3 December 2026', tr: '3 Aralık 2026' };
 
 const CONTENT: Record<LegalDoc, Record<Language, Doc>> = {
@@ -42,7 +42,7 @@ const CONTENT: Record<LegalDoc, Record<Language, Doc>> = {
         ] },
         { h: '4. Sharing', p: [
           'We share only what is needed with the suppliers of your trip (airlines, hotels, transfer companies, guides, balloon operators, insurers) and with public authorities where the law requires it. We do not sell your data.',
-          'Website forms are delivered to our inbox by the FormSubmit service (formsubmit.co). FormSubmit, WhatsApp (Meta), our hosting provider and Google Fonts are third-party services that may process data outside Turkey under their own privacy policies.',
+          'Website forms are e-mailed to our inbox by our own website server. WhatsApp (Meta), our hosting provider and Google Fonts are third-party services that may process data outside Turkey under their own privacy policies.',
         ] },
         { h: '5. Browser storage', p: ['The website stores tour and destination content in your browser (local storage). We do not use advertising or analytics cookies. You can delete stored data in your browser settings.'] },
         { h: '6. Retention', p: ['We keep personal data only as long as needed for the purposes above and for the periods required by law, then delete or anonymise it.'] },
@@ -68,7 +68,7 @@ const CONTENT: Record<LegalDoc, Record<Language, Doc>> = {
         ] },
         { h: '4. Aktarım', p: [
           'Verileriniz yalnızca gerekli olduğu ölçüde seyahatinizin tedarikçileri (havayolu, otel, transfer firması, rehber, balon işletmesi, sigorta) ve kanunen yetkili kurumlarla paylaşılır. Verilerinizi satmayız.',
-          'Web sitesi formları e-posta kutumuza FormSubmit (formsubmit.co) hizmeti aracılığıyla iletilir. FormSubmit, WhatsApp (Meta), barındırma sağlayıcımız ve Google Fonts, verileri kendi gizlilik politikaları uyarınca yurt dışında işleyebilen üçüncü taraf hizmetlerdir.',
+          'Web sitesi formları kendi web sunucumuz tarafından e-posta kutumuza gönderilir. WhatsApp (Meta), barındırma sağlayıcımız ve Google Fonts, verileri kendi gizlilik politikaları uyarınca yurt dışında işleyebilen üçüncü taraf hizmetlerdir.',
         ] },
         { h: '5. Tarayıcı depolaması', p: ['Site, tur ve destinasyon içeriklerini tarayıcınızda (local storage) saklar. Reklam veya analiz çerezi kullanılmaz. Saklanan veriyi tarayıcı ayarlarından silebilirsiniz.'] },
         { h: '6. Saklama süresi', p: ['Kişisel veriler yalnızca yukarıdaki amaçlar için gerekli süre ve mevzuatın öngördüğü süreler boyunca saklanır; sonrasında silinir veya anonimleştirilir.'] },

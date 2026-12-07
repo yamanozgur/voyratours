@@ -219,8 +219,8 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#e0fbfc] shrink-0" />
-                <a href="mailto:info@voyra.tours" className="hover:text-white transition">
-                  info@voyra.tours
+                <a href="mailto:info@voyratours.com" className="hover:text-white transition">
+                  info@voyratours.com
                 </a>
               </li>
             </ul>

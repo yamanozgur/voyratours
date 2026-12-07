@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { isServerMode, remoteLogin, remoteLogout, remoteLoggedIn } from '../utils/remoteStore';
 import { readImageFile } from '../utils/readImageFile';
+import { distributePhotos, isPlaceholderImage } from '../utils/distributePhotos';
+import { PHOTO_LIBRARY } from '../data/photoLibrary';
 import mammoth from 'mammoth';
 import {
   TOURS_DATA,
@@ -219,6 +221,30 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
       updateToursData(updatedList);
       showToast('Tur silindi.');
     }
+  };
+
+  const handleDistributePhotos = () => {
+    const { tours: updated, changed, withoutPhoto } = distributePhotos(tours);
+    // Destinations without a picture get one too, when the library has it.
+    const dests = destinations.map((d) => {
+      const photo = PHOTO_LIBRARY[d.id]?.find((p) => !p.portrait);
+      return isPlaceholderImage(d.image) && photo ? { ...d, image: './images/photos/' + photo.file } : d;
+    });
+    const destChanged = dests.filter((d, i) => d !== destinations[i]).length;
+    if (!changed && !destChanged) {
+      alert('Güncellenecek fotoğraf yok.' + (withoutPhoto.length ? ` ${withoutPhoto.length} turun gezdiği yerler için fotoğraf bulunmuyor.` : ''));
+      return;
+    }
+    if (!confirm(`${changed} turun ve ${destChanged} destinasyonun fotoğrafları güncellenecek. Otomatik eklenmiş fotoğraflar yenilenebilir; elle eklediğiniz fotoğraflar değişmez. Devam edilsin mi?`)) return;
+    if (changed) {
+      setTours(updated);
+      updateToursData(updated);
+    }
+    if (destChanged) {
+      setDestinations(dests);
+      updateDestinationsData(dests);
+    }
+    showToast(`${changed} turun fotoğrafları güncellendi.` + (withoutPhoto.length ? ` ${withoutPhoto.length} turda fotoğraf bulunamadı.` : ''));
   };
 
   const handleResetToDefaultTours = () => {
@@ -706,6 +732,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({ language, currency, onSele
                 >
                   <RotateCcw className="w-3.5 h-3.5 text-rose-300" />
                   <span>Listeyi Temizle</span>
+                </button>
+                <button
+                  onClick={handleDistributePhotos}
+                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition border border-white/20 cursor-pointer"
+                  title="Fotoğrafı olmayan turlara, gezdikleri yerlerin fotoğraflarını ekler"
+                >
+                  🖼️ Fotoğrafları Dağıt
                 </button>
                 <label className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition shadow-lg shadow-teal-700/30 flex items-center gap-2 cursor-pointer">
                   <span>📄 Word (.docx) Dosyasından Tur Yükle</span>
